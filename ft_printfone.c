@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayel-mac <ayel-mac@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 10:45:19 by username          #+#    #+#             */
-/*   Updated: 2026/11/18 18:34:11 by ayel-mac         ###   ########.fr       */
+/*   Created: 2026/11/15 10:45:19 by ayel-mac          #+#    #+#             */
+/*   Updated: 2026/11/23 21:47:09 by ayel-mac         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,7 @@ int	ft_putstr(char *s)
 	int	i;
 
 	if (!s)
-	{
-		ft_putstr("(null)");
-		return (0);
-	}
+		return (write(1, "(null)", 6));
 	i = 0;
 	while (s[i])
 	{
@@ -39,36 +36,54 @@ int	ft_putstr(char *s)
 int	ft_putnbr(int n)
 {
 	long	nb;
-	char	c;
 	int		count;
+	int		no;
 
-	count = 0;
 	nb = n;
+	count = 0;
 	if (nb < 0)
 	{
 		nb *= -1;
-		write(1, "-", 1);
+		no = write(1, "-", 1);
+		if (no == -1)
+			return (-1);
+		count += no;
 	}
 	if (nb >= 10)
 	{
-		count += ft_putnbr(nb / 10);
+		no = ft_putnbr(nb / 10);
+		if (no == -1)
+			return (-1);
+		count += no;
 	}
-	c = (nb % 10) + '0';
-	count += write(1, &c, 1);
-	return (count);
+	no = ft_putchar((nb % 10) + '0');
+	if (no == -1)
+		return (-1);
+	return (count + no);
 }
 
 int	ft_putunsigned(unsigned int n)
 {
 	char	c;
 	int		count;
+	int		no;
 
 	count = 0;
 	if (n >= 10)
 	{
-		count += ft_putunsigned(n / 10);
+		no = ft_putunsigned(n / 10);
+		if (no == -1)
+		{
+			return (-1);
+		}
+		count += no;
 	}
 	c = (n % 10) + '0';
-	count += write(1, &c, 1);
+	no = write(1, &c, 1);
+	if (no == -1)
+	{
+		return (-1);
+	}
+	count += no;
 	return (count);
 }
