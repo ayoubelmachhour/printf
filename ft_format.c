@@ -6,7 +6,7 @@
 /*   By: ayel-mac <ayel-mac@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 22:55:58 by ayel-mac          #+#    #+#             */
-/*   Updated: 2026/11/23 20:39:45 by ayel-mac         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:58:57 by ayel-mac         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_format(char c, va_list args)
 	if (c == 'd' || c == 'i')
 		return (ft_putnbr(va_arg(args, int)));
 	if (c == 'x' || c == 'X')
-		return (ft_puthex(va_arg(args, unsigned int), c));
+		return (ft_puthex(va_arg(args, unsigned long), c));
 	if (c == 'p')
 		return (ft_putptr(va_arg(args, void *)));
 	if (c == 'u')

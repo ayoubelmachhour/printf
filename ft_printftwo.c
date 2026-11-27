@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_printftwo.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: ayel-mac <ayel-mac@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/15 22:58:26 by ayel-mac         #+#    #+#              */
-/*   Updated: 2026/11/23 15:59:08 by ayel-mac        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_printftwo.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayel-mac <ayel-mac@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/15 22:58:26 by ayel-mac          #+#    #+#             */
+/*   Updated: 2026/11/24 18:58:32 by ayel-mac         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_puthex(unsigned int n, char format)
+int	ft_puthex(unsigned long n, char format)
 {
 	char	c;
 	char	*base;
